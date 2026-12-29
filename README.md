@@ -28,7 +28,7 @@ LangGraph optionally orchestrates the template, generation and AST-validation no
 - Developed read-only SQLite execution with native authorizer checks, function allowlists, single-statement execution and resource limits.
 - Added bounded results, execution outcome logging, policy regression tests and CI validation.
 
-## Advantages and trade-offs
+## Execution and authorization design
 
 | Design | Advantage |
 | --- | --- |
@@ -38,7 +38,7 @@ LangGraph optionally orchestrates the template, generation and AST-validation no
 | Read-only connection | Adds an independent write-protection layer |
 | VM and row limits | Bounds query execution work and returned rows |
 
-An LLM is a reasoning component, not a replacement for every task. SQL generation is not an authorization decision. Never rely on a prompt or parser alone as a security boundary.
+SQL generation remains separate from database authorization; the native executor enforces policy regardless of the generated statement.
 
 ## Installation and usage
 
